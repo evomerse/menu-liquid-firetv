@@ -89,7 +89,9 @@ Ou sur la TV : Paramètres → Applications → Gérer les applications install�
 java .\outils\Logos.java .\res\drawable-nodpi .\apercu
 ```
 
-## Crédits et marques
+## Licence, crédits et marques
+
+Projet sous [licence MIT](LICENSE). Elle ne donne aucun droit sur les marques représentées.
 
 La détection du bouton Accueil reprend la méthode de
 [firehome](https://github.com/whyashthakker/debloat-fire-stick-claude-code) (licence MIT, voir

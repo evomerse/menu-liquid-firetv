@@ -1,8 +1,11 @@
 # Installe le menu sur la Fire TV. -Ip : adresse de la TV (Parametres > Ma Fire TV > A propos > Reseau).
+# Jellyfin est installe avec le menu (-SansJellyfin pour s'en passer ; -AvecSmartTube pour ajouter SmartTube).
 # -Force : installer meme sur une version de Fire OS jamais testee.
 param(
     [Parameter(Mandatory = $true)][string]$Ip,
     [string]$Adb,
+    [switch]$SansJellyfin,
+    [switch]$AvecSmartTube,
     [switch]$Force
 )
 
@@ -30,6 +33,9 @@ if (($maker -ne 'Amazon' -or $sdk -ne '22') -and -not $Force) {
 $result = & $Adb -s $device install -r $apk | Out-String
 $result
 if ($result -notmatch 'Success') { throw 'Installation refusee' }
+
+# Les applis passent avant le premier affichage du menu, pour figurer d'office dans le dock.
+& (Join-Path $PSScriptRoot 'installer-applis.ps1') -Ip $Ip -Adb $Adb -SansJellyfin:$SansJellyfin -AvecSmartTube:$AvecSmartTube
 
 # READ_LOGS permet de voir les appuis sur Accueil ; il faut relancer l'appli apres l'avoir accorde.
 & $Adb -s $device shell "pm grant $package android.permission.READ_LOGS"

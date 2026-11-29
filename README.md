@@ -29,6 +29,18 @@ Un écran d'accueil façon « liquid glass » pour les vieux Fire TV Stick sous 
 - N'accélère pas le stick (le menu occupe environ 35 Mo de mémoire) et ne retire aucune pub système.
 - Le verrou enfant n'a pas encore été essayé, et ce n'est pas une protection solide.
 
+## Applis livrées avec le menu
+
+| Appli | Installation |
+|---|---|
+| [Jellyfin](https://github.com/jellyfin/jellyfin-androidtv) 0.19.10 | d'office (`-SansJellyfin` pour s'en passer). Il faut un serveur Jellyfin. |
+| [SmartTube](https://github.com/yuliskov/SmartTube) 32.80 | avec `-AvecSmartTube`. Lecteur YouTube non officiel. |
+
+Elles sont téléchargées depuis les pages de leurs auteurs, et leur empreinte est vérifiée.
+
+[Prism](https://github.com/Yigder/Prism) (YouTube Music) **ne peut pas** être installé sous Fire OS 5 : il
+exige Android 8.
+
 ## Installer avec Claude
 
 Dans Claude Code, sur un ordinateur du même réseau que la TV :

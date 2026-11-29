@@ -26,8 +26,11 @@ Tu aides quelqu'un à installer ce menu sur **sa** Fire TV. Parle sa langue, sim
    pas par un port USB d'ordinateur ou de télé.
 5. **Autorisation.** `adb connect <ip>:5555` ; si l'état est `unauthorized`, la personne doit accepter la
    demande sur la TV en cochant « Toujours autoriser ».
-6. **Installer.** `construire.ps1`, puis `installer.ps1 -Ip <ip>`. Le script refuse tout autre système que
-   Fire OS 5 sans `-Force`.
+6. **Installer.** Annonce d'abord les applis qui seront téléchargées et demande l'accord : Jellyfin 0.19.10
+   (22 Mo, d'office, `-SansJellyfin` pour s'en passer) et, si la personne le veut, SmartTube 32.80 (26 Mo,
+   `-AvecSmartTube`, lecteur YouTube non officiel). Puis `construire.ps1` et `installer.ps1 -Ip <ip>`. Le
+   script refuse tout autre système que Fire OS 5 sans `-Force`. Ne monte pas la version de Jellyfin : la
+   0.20 exige Android 6. N'essaie pas Prism (YouTube Music) : il exige Android 8.
 7. **Vérifier.**
    - `adb shell "dumpsys window windows"` : `mCurrentFocus` doit nommer `com.liquidhome.tv`.
    - Capture : `adb shell screencap -p /data/local/tmp/ml.png`, `adb pull`, puis supprime le fichier.

@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -238,6 +239,13 @@ public class HomeActivity extends Activity implements HomeView.Host {
     private void options(final App app) {
         final List<String> dock = dockIds();
         final Set<String> hidden = set("hidden", CLUTTER);
+        // une appli masquée ou désinstallée ne doit pas continuer à occuper une place dans le dock
+        for (Iterator<String> it = dock.iterator(); it.hasNext(); ) {
+            String id = it.next();
+            if (hidden.contains(id) || !isInstalled(id)) {
+                it.remove();
+            }
+        }
         final Set<String> adult = set("adult", ADULT);
         final List<String> names = new ArrayList<>();
         final List<Runnable> actions = new ArrayList<>();
@@ -351,13 +359,23 @@ public class HomeActivity extends Activity implements HomeView.Host {
                 ids.addAll(Arrays.asList(saved.split("\n")));
             }
         } else if (installed != null) {
+            Set<String> hidden = set("hidden", CLUTTER);
             for (App app : installed) {
-                if (ids.size() < DOCK_SIZE) {
+                if (ids.size() < DOCK_SIZE && !hidden.contains(app.id)) {
                     ids.add(app.id);
                 }
             }
         }
         return ids;
+    }
+
+    private boolean isInstalled(String id) {
+        for (App app : installed) {
+            if (app.id.equals(id)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void saveDock(List<String> ids) {

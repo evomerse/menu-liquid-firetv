@@ -35,7 +35,8 @@ Dans Claude Code, sur un ordinateur du même réseau que la TV :
 
 > Clone https://github.com/evomerse/menu-liquid-firetv et installe-le sur ma Fire TV en suivant CLAUDE.md.
 
-Le dépôt est privé : il faut d'abord y avoir été invité.
+Clonez-le dans un dossier au chemin court (par exemple `C:\menu-liquid`) : Windows limite la longueur des
+chemins.
 
 ## Installer à la main (Windows)
 

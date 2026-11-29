@@ -30,6 +30,11 @@ import java.util.Set;
 public class HomeActivity extends Activity implements HomeView.Host {
     private static final long UNLOCK_MS = 3000;
     private static final int DOCK_SIZE = 5;
+    /** Le dock tant que personne n'a rien choisi, puis de quoi remplacer les applis absentes. */
+    private static final List<String> DEFAULT_DOCK = Arrays.asList(
+            "org.jellyfin.androidtv", "org.smarttube.stable", "com.tailscale.ipn", Apps.STORE);
+    private static final List<String> DOCK_SPARES = Arrays.asList(
+            "com.amazon.firebat", "com.amazon.cloud9", "com.amazon.bueller.music");
     /** Cachées sous verrou enfant tant qu'un adulte n'en décide pas autrement. */
     private static final List<String> ADULT = Arrays.asList(
             Apps.STORE, Apps.FIRE_HOME, "com.amazon.cloud9", "com.android.documentsui",
@@ -360,9 +365,15 @@ public class HomeActivity extends Activity implements HomeView.Host {
             }
         } else if (installed != null) {
             Set<String> hidden = set("hidden", CLUTTER);
-            for (App app : installed) {
-                if (ids.size() < DOCK_SIZE && !hidden.contains(app.id)) {
-                    ids.add(app.id);
+            for (String id : DEFAULT_DOCK) {
+                if (isInstalled(id) && !hidden.contains(id)) {
+                    ids.add(id);
+                }
+            }
+            // une appli du dock par défaut manque : on complète avec celles d'Amazon
+            for (String id : DOCK_SPARES) {
+                if (ids.size() < DEFAULT_DOCK.size() && isInstalled(id) && !hidden.contains(id)) {
+                    ids.add(id);
                 }
             }
         }

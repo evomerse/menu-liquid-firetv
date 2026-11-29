@@ -1,6 +1,7 @@
 # Installe le menu sur la Fire TV. -Ip : adresse de la TV (Parametres > Ma Fire TV > A propos > Reseau).
 # Jellyfin est installe avec le menu (-SansJellyfin pour s'en passer). Options : -AvecSmartTube,
 # -AvecTailscale (adaptation non officielle).
+# La veille d'Amazon est remplacee par une horloge (-SansVeille pour la garder).
 # -Force : installer meme sur une version de Fire OS jamais testee.
 param(
     [Parameter(Mandatory = $true)][string]$Ip,
@@ -8,6 +9,7 @@ param(
     [switch]$SansJellyfin,
     [switch]$AvecSmartTube,
     [switch]$AvecTailscale,
+    [switch]$SansVeille,
     [switch]$Force
 )
 
@@ -43,3 +45,8 @@ if ($result -notmatch 'Success') { throw 'Installation refusee' }
 & $Adb -s $device shell "pm grant $package android.permission.READ_LOGS"
 & $Adb -s $device shell "am force-stop $package"
 & $Adb -s $device shell "am start -n $package/.HomeActivity"
+
+if (-not $SansVeille) {
+    # l'heure sur le fond du menu, a la place des photos d'Amazon ; desinstaller.ps1 remet l'origine
+    & $Adb -s $device shell "settings put secure screensaver_components $package/.ClockDream"
+}

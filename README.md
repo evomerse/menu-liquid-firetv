@@ -18,7 +18,10 @@ Un écran d'accueil façon « liquid glass » pour les vieux Fire TV Stick sous 
 
 ## Ce que ça fait, et ne fait pas
 
-- Accueil avec dock de 5 applis, page « Mes applis », réglages et verrou enfant.
+- Accueil avec dock de 5 applis, page « Mes applis », réglages et verrou enfant. Dock au départ : Jellyfin,
+  SmartTube, Tailscale et Appstore (les applis absentes sont remplacées par celles d'Amazon).
+- Veille « horloge » à la place des photos d'Amazon (`-SansVeille` pour garder celle d'origine). La mise en
+  sommeil du stick ne change pas.
 - Logos dessinés pour les applis courantes ([planche](docs/logos.jpg)) ; les autres reçoivent une vignette
   composée avec leur icône et leur nom.
 - **Ne remplace pas Fire OS.** C'est une application qui passe par-dessus l'accueil d'Amazon.
@@ -88,6 +91,9 @@ Il faut Git et un JDK 17 ou plus récent.
 | Haut depuis le dock | onglets |
 | Retour | revenir à la première appli |
 | Menu maintenu 3 s | quitter le verrou enfant |
+
+Si vous désinstallez depuis la TV plutôt qu'avec le script, l'ancienne veille n'est pas rétablie
+automatiquement.
 
 ## Désinstaller
 

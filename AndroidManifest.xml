@@ -9,6 +9,8 @@
 
     <uses-permission android:name="android.permission.READ_LOGS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- le signal « Wi-Fi allumé » arrive bien avant la fin du démarrage -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- le rideau qui cache l'accueil d'Amazon pendant le délai imposé par Android -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
@@ -48,6 +50,9 @@
 
         <receiver android:name=".BootReceiver">
             <intent-filter android:priority="999">
+                <!-- mesuré sur un Stick 2e génération : 23 s après la mise sous tension, contre 35 à 69 s pour
+                     BOOT_COMPLETED, gardé en secours -->
+                <action android:name="android.net.wifi.WIFI_STATE_CHANGED" />
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>

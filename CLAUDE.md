@@ -54,6 +54,8 @@ Tu aides quelqu'un à installer ce menu sur **sa** Fire TV. Parle sa langue, sim
 - L'écran des Réglages fait partie de l'accueil d'Amazon : `HomeWatcher` ignore donc les ouvertures lancées
   par Amazon lui-même.
 - Android 5.1 retarde de 5 s les ouvertures d'écran après la touche Accueil ; le « rideau » les cache.
+- Au démarrage, `BOOT_COMPLETED` arrive entre 35 et 69 s ; `WIFI_STATE_CHANGED` vers 23 s : c'est lui qui lance
+  la surveillance.
 - Accessibilité via ADB : ignorée par Fire OS 5. D'où la lecture du journal (`READ_LOGS`).
 - `d8` (build-tools 34) plante sur du code compilé par Java 21 sans l'option `javac -parameters`.
 - Mémoire : le stick n'a qu'1 Go. Les images sont mises en cache ; mesure avec

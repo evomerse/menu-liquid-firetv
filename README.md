@@ -25,8 +25,8 @@ Un écran d'accueil façon « liquid glass » pour les vieux Fire TV Stick sous 
 - Logos dessinés pour les applis courantes ([planche](docs/logos.jpg)) ; les autres reçoivent une vignette
   composée avec leur icône et leur nom.
 - **Ne remplace pas Fire OS.** C'est une application qui passe par-dessus l'accueil d'Amazon.
-- Au démarrage, l'accueil d'Amazon s'affiche d'abord ; le menu arrive environ une minute après le
-  branchement.
+- Au démarrage, le menu s'affiche environ 25 secondes après la mise sous tension (mesuré sur un Stick 2e
+  génération), dès que l'écran d'accueil du système est prêt.
 - Après un appui sur Accueil, Android impose environ 5 secondes d'attente, cachées par un écran de
   transition.
 - N'accélère pas le stick (le menu occupe environ 35 Mo de mémoire) et ne retire aucune pub système.

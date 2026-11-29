@@ -60,11 +60,13 @@ public class HomeWatcher extends Service {
     };
 
     private long lastLaunch;
+    private volatile boolean takenOver;
     private int amazonUid = -1;
     private Thread reader;
 
     /** Le menu est à l'écran : on remet le compteur d'échecs à zéro et on retire le rideau. */
     static void confirmShown(Context context) {
+        Log.i(TAG, "menu affiché à " + SystemClock.elapsedRealtime() + " ms");
         context.getSharedPreferences("watcher", MODE_PRIVATE).edit().putInt("failures", 0).apply();
         MAIN.postDelayed(DROP_CURTAIN, 150);
     }
@@ -72,6 +74,12 @@ public class HomeWatcher extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (reader == null) {
+            Log.i(TAG, "surveillance démarrée à " + SystemClock.elapsedRealtime() + " ms");
+            if (booting()) {
+                // un échec d'un démarrage précédent ne doit pas priver celui-ci du menu
+                getSharedPreferences("watcher", MODE_PRIVATE).edit().putInt("failures", 0).commit();
+                watchBoot();
+            }
             try {
                 amazonUid = getPackageManager().getApplicationInfo(Apps.AMAZON_HOME, 0).uid;
             } catch (PackageManager.NameNotFoundException e) {
@@ -140,10 +148,28 @@ public class HomeWatcher extends Service {
             return;
         }
         // Juste après le démarrage, personne n'a encore demandé les Réglages : tout accueil Amazon compte.
-        boolean booting = SystemClock.elapsedRealtime() < BOOT_WINDOW_MS;
-        if (booting ? isAmazonHome(last) : isHomeRequest(last)) {
+        if (booting() ? isAmazonHome(last) : isHomeRequest(last)) {
             takeOver();
         }
+    }
+
+    private static boolean booting() {
+        return SystemClock.elapsedRealtime() < BOOT_WINDOW_MS;
+    }
+
+    /** Réveillé avant que l'accueil d'Amazon existe, ou pendant qu'il s'ouvre : on regarde à nouveau. */
+    private void watchBoot() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                while (!takenOver && booting()) {
+                    SystemClock.sleep(3000);
+                    if (!takenOver) {
+                        catchUp();
+                    }
+                }
+            }
+        }, "boot-watch").start();
     }
 
     /** Une ligne du journal qui ouvre l'accueil d'Amazon sans venir de ce menu. */
@@ -162,7 +188,8 @@ public class HomeWatcher extends Service {
         return isAmazonHome(line) && !line.contains("from uid " + amazonUid + " ");
     }
 
-    private void takeOver() {
+    private synchronized void takeOver() {
+        takenOver = true;
         long now = SystemClock.elapsedRealtime();
         if (now - lastLaunch < 1500) {
             return;

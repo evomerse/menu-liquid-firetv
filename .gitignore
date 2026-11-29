@@ -1,0 +1,9 @@
+# fabriqués sur place
+*.apk
+*.idsig
+build/
+apercu/
+# outils téléchargés par preparer.ps1
+outils-android/
+# clé de signature locale : ne jamais la publier
+*.keystore

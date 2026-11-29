@@ -31,6 +31,10 @@ Tu aides quelqu'un à installer ce menu sur **sa** Fire TV. Parle sa langue, sim
    `-AvecSmartTube`, lecteur YouTube non officiel). Puis `construire.ps1` et `installer.ps1 -Ip <ip>`. Le
    script refuse tout autre système que Fire OS 5 sans `-Force`. Ne monte pas la version de Jellyfin : la
    0.20 exige Android 6. N'essaie pas Prism (YouTube Music) : il exige Android 8.
+   **Tailscale** (`-AvecTailscale`, 29 Mo) : seulement si la personne le demande, après lui avoir dit que
+   c'est l'adaptation non officielle d'un particulier (drogers0/tailscale-firetv-fireos5), un VPN, compilé en
+   mode débogage. N'installe pas les versions F-Droid 1.62 et antérieures (écran noir sur Mali-450). La
+   personne se connecte elle-même avec le QR code : ne saisis ni ne recopie aucun code ni identifiant.
 7. **Vérifier.**
    - `adb shell "dumpsys window windows"` : `mCurrentFocus` doit nommer `com.liquidhome.tv`.
    - Capture : `adb shell screencap -p /data/local/tmp/ml.png`, `adb pull`, puis supprime le fichier.

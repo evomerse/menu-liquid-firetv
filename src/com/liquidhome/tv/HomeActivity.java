@@ -33,7 +33,7 @@ public class HomeActivity extends Activity implements HomeView.Host {
     /** Cachées sous verrou enfant tant qu'un adulte n'en décide pas autrement. */
     private static final List<String> ADULT = Arrays.asList(
             Apps.STORE, Apps.FIRE_HOME, "com.amazon.cloud9", "com.android.documentsui",
-            "com.android.providers.downloads.ui", "dnsfilter.android");
+            "com.android.providers.downloads.ui", "dnsfilter.android", "com.tailscale.ipn");
 
     /** Outils système et vitrines marchandes : masqués au départ, réaffichables depuis les options. */
     private static final List<String> CLUTTER = Arrays.asList(

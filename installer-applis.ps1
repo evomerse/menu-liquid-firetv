@@ -1,10 +1,12 @@
-# Installe Jellyfin (et SmartTube avec -AvecSmartTube) depuis les pages officielles de leurs auteurs.
+# Installe Jellyfin, et sur demande SmartTube (-AvecSmartTube) et Tailscale (-AvecTailscale).
+# Jellyfin et SmartTube viennent de leurs auteurs ; Tailscale est une adaptation NON OFFICIELLE.
 # Les versions sont figees et leur empreinte verifiee. Les applis deja presentes ne sont pas touchees.
 param(
     [Parameter(Mandatory = $true)][string]$Ip,
     [string]$Adb,
     [switch]$SansJellyfin,
-    [switch]$AvecSmartTube
+    [switch]$AvecSmartTube,
+    [switch]$AvecTailscale
 )
 
 $ErrorActionPreference = 'Stop'
@@ -26,6 +28,14 @@ if ($AvecSmartTube) {
         File = 'SmartTube_stable_32.80_armeabi-v7a.apk'
         Url = 'https://github.com/yuliskov/SmartTube/releases/download/32.80s/SmartTube_stable_32.80_armeabi-v7a.apk'
         Sha256 = 'f90eea37b474f848ba37e8bfc37df5ab31517aa41e12d0d38e185e62378488b8' }
+}
+if ($AvecTailscale) {
+    # Le Tailscale officiel exige Android 8, et ses anciennes versions restent noires sur ces sticks.
+    # Adaptation de github.com/drogers0/tailscale-firetv-fireos5 : un particulier, pas Tailscale Inc.
+    $apps += @{ Name = 'Tailscale 1.104.7, adaptation non officielle (29 Mo)'; Package = 'com.tailscale.ipn'
+        File = 'tailscale-fireos5-1.104.7-minsdk22-armeabi-v7a.apk'
+        Url = 'https://github.com/drogers0/tailscale-firetv-fireos5/releases/download/1.104.7-fireos5-r1/tailscale-fireos5-1.104.7-minsdk22-armeabi-v7a.apk'
+        Sha256 = 'a43d91dc094ccecbc5ec23f3a48a0a3aa63a9ac369cd9e9d68b9a8ad14233479' }
 }
 if (-not $apps) { return }
 

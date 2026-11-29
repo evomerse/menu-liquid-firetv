@@ -25,10 +25,10 @@ public class Logos {
     /** Les applis déjà présentes sur le stick, puis celles qu'on installe souvent. */
     static final String[] NAMES = {"appstore", "silk", "photos", "kids", "imdb", "imdbtv", "downloads",
             "jellyfin", "smarttube", "vlc", "youtube", "netflix", "kodi", "plex", "disney", "twitch",
-            "spotify"};
+            "spotify", "tailscale"};
     static final String[] LABELS = {"Appstore", "Navigateur Silk", "Amazon Photos", "Amazon Kids", "IMDb",
             "IMDb TV", "Téléchargements", "Jellyfin", "SmartTube", "VLC", "YouTube", "Netflix", "Kodi",
-            "Plex", "Disney+", "Twitch", "Spotify"};
+            "Plex", "Disney+", "Twitch", "Spotify", "Tailscale"};
 
     public static void main(String[] args) throws Exception {
         File tiles = new File(args[0]), preview = new File(args[1]);
@@ -163,6 +163,18 @@ public class Logos {
                 waves(g, 84, 121);
                 g.setColor(Color.WHITE);
                 text(g, "Spotify", "Segoe UI", Font.BOLD, 54, 261, 122);
+                break;
+            case "tailscale":
+                background(g, 0x34343C, 0x101013);
+                for (int row = 0; row < 3; row++) {
+                    for (int col = 0; col < 3; col++) {
+                        // comme le symbole : la ligne du milieu et le point du bas sont pleins
+                        boolean lit = row == 1 || row == 2 && col == 1;
+                        dot(g, 56 + col * 34, 87 + row * 34, 13, lit ? 0xFFFFFF : 0x6B6B75);
+                    }
+                }
+                g.setColor(Color.WHITE);
+                text(g, "Tailscale", "Segoe UI", Font.BOLD, 52, 259, 121);
                 break;
             default:
                 background(g, 0x3FE08A, 0x067F5C);

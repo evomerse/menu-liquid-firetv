@@ -35,8 +35,14 @@ Un écran d'accueil façon « liquid glass » pour les vieux Fire TV Stick sous 
 |---|---|
 | [Jellyfin](https://github.com/jellyfin/jellyfin-androidtv) 0.19.10 | d'office (`-SansJellyfin` pour s'en passer). Il faut un serveur Jellyfin. |
 | [SmartTube](https://github.com/yuliskov/SmartTube) 32.80 | avec `-AvecSmartTube`. Lecteur YouTube non officiel. |
+| [Tailscale 1.104.7 pour Fire OS 5](https://github.com/drogers0/tailscale-firetv-fireos5) | avec `-AvecTailscale`. **Non officiel**, voir ci-dessous. |
 
 Elles sont téléchargées depuis les pages de leurs auteurs, et leur empreinte est vérifiée.
+
+**Tailscale** : la version officielle exige Android 8, et les anciennes affichent un écran noir sur ces
+sticks. L'option installe l'adaptation d'un particulier (drogers0), sans lien avec Tailscale Inc. ni avec ce
+projet. C'est un VPN : il voit le trafic de la TV. Elle est compilée en mode débogage, donc un ordinateur
+autorisé en ADB peut lire ses données : désactivez le débogage ADB ensuite.
 
 [Prism](https://github.com/Yigder/Prism) (YouTube Music) **ne peut pas** être installé sous Fire OS 5 : il
 exige Android 8.

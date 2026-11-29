@@ -143,6 +143,9 @@ final class Apps {
         if (pkg.equals(STORE)) {
             return "Installer de nouvelles applis";
         }
+        if (pkg.equals("com.tailscale.ipn")) {
+            return "Ton réseau privé";
+        }
         return "Prêt à ouvrir";
     }
 
@@ -163,6 +166,8 @@ final class Apps {
                 return R.drawable.tile_imdbtv;
             case "com.android.providers.downloads.ui":
                 return R.drawable.tile_downloads;
+            case "com.tailscale.ipn":
+                return R.drawable.tile_tailscale;
             default:
                 break;
         }
